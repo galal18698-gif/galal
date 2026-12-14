@@ -1,0 +1,373 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --burgundy-deep: #14040a;
+    --burgundy-mid: #2c0815;
+    --crimson-dark: #5e0d24;
+    --rose-glow: #ff4d79;
+    --ivory-top: #fdf8f1;
+    --ivory-bottom: #f3e8d8;
+    --ink-burgundy: #2a1219;
+  }
+
+  html {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background-color: #0b0308;
+    color: #fdf6f0;
+    font-family: "Tajawal", "ZainRounded", sans-serif;
+  }
+}
+
+/* Mandatory supplied font strictly for the entire romantic letter */
+.font-letter-zain {
+  font-family: "ZainRounded", sans-serif !important;
+  font-feature-settings: "calt" 0, "liga" 1, "rlig" 1;
+  text-rendering: auto;
+}
+
+/* Secondary elegant Arabic font for headings & interface labels */
+.font-display-arabic {
+  font-family: "Amiri", Georgia, serif;
+}
+
+.font-ui-arabic {
+  font-family: "Tajawal", sans-serif;
+}
+
+/* Cinematic dark layered atmosphere */
+.romantic-atmosphere {
+  background:
+    radial-gradient(ellipse 85% 65% at 50% 28%, rgba(114, 15, 45, 0.42) 0%, transparent 65%),
+    radial-gradient(circle at 20% 80%, rgba(168, 22, 64, 0.22) 0%, transparent 55%),
+    radial-gradient(circle at 82% 22%, rgba(74, 10, 44, 0.35) 0%, transparent 50%),
+    linear-gradient(165deg, #0b0308 0%, #19050e 42%, #260714 74%, #0d0308 100%);
+}
+
+@keyframes breatheLight {
+  0%,
+  100% {
+    opacity: 0.48;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+.ambient-breathe {
+  animation: breatheLight 7.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes particleFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(var(--px, 16px), -140px, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.ambient-particle {
+  animation: particleFloat var(--pdur, 11s) ease-in-out var(--pdelay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+/* Continuous 3D-layered floating vector hearts */
+@keyframes floatHeartRise {
+  0% {
+    transform: translate3d(0, 8vh, 0) rotate(var(--hrot-start, -6deg)) scale(var(--hscale, 1));
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--hop, 0.55);
+  }
+  50% {
+    transform: translate3d(var(--hsway, 24px), -45vh, 0) rotate(var(--hrot-mid, 8deg)) scale(var(--hscale, 1));
+  }
+  85% {
+    opacity: var(--hop, 0.5);
+  }
+  100% {
+    transform: translate3d(calc(var(--hsway, 24px) * -0.6), -112vh, 0) rotate(var(--hrot-end, -10deg)) scale(calc(var(--hscale, 1) * 1.06));
+    opacity: 0;
+  }
+}
+
+.floating-heart-item {
+  animation: floatHeartRise var(--hdur, 14s) linear var(--hdelay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+/* Click / Touch heart burst animation */
+@keyframes burstHeartFly {
+  0% {
+    transform: translate3d(-50%, -50%, 0) scale(0.35) rotate(0deg);
+    opacity: 0.95;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(calc(-50% + var(--bx, 0px)), calc(-50% + var(--by, -80px)), 0)
+      scale(1.12)
+      rotate(var(--brot, 16deg));
+    opacity: 0;
+  }
+}
+
+.burst-heart-item {
+  animation: burstHeartFly var(--bdur, 1300ms) cubic-bezier(0.16, 1, 0.3, 1) var(--bdelay, 0ms) forwards;
+  will-change: transform, opacity;
+}
+
+/* 3D Envelope Architecture */
+.envelope-stage-perspective {
+  perspective: 1400px;
+}
+
+@keyframes envelopeFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0) rotateX(4deg) rotateY(-2deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 8px) rotateX(6deg) rotateY(2deg);
+  }
+}
+
+.envelope-3d-rig {
+  transform-style: preserve-3d;
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1), filter 800ms ease;
+}
+
+.envelope-3d-idle {
+  animation: envelopeFloat 5.6s ease-in-out infinite;
+}
+
+.envelope-3d-forward {
+  transform: translate3d(0, 14px, 75px) scale(1.06) rotateX(2deg);
+}
+
+.envelope-3d-releasing {
+  transform: translate3d(0, 48px, 40px) scale(0.95) rotateX(-4deg);
+  opacity: 0.15;
+  transition: transform 1050ms cubic-bezier(0.22, 1, 0.36, 1), opacity 900ms ease;
+}
+
+.envelope-top-flap {
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transition: transform 950ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.envelope-top-flap-open {
+  transform: rotateX(-176deg);
+}
+
+@keyframes sealPulseGlow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 18px rgba(255, 77, 121, 0.45),
+      0 0 40px rgba(190, 18, 60, 0.32),
+      inset 0 1px 3px rgba(255, 255, 255, 0.45);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow:
+      0 0 28px rgba(255, 92, 138, 0.75),
+      0 0 58px rgba(225, 29, 72, 0.5),
+      inset 0 1px 4px rgba(255, 255, 255, 0.6);
+    transform: scale(1.05);
+  }
+}
+
+.heart-seal-glow {
+  animation: sealPulseGlow 2.8s ease-in-out infinite;
+}
+
+/* Transparent Glassmorphism Letter Card */
+.letter-glass-card {
+  background: linear-gradient(
+    155deg,
+    rgba(48, 10, 24, 0.46) 0%,
+    rgba(28, 6, 15, 0.56) 55%,
+    rgba(20, 4, 11, 0.62) 100%
+  );
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  border: 1px solid rgba(255, 214, 224, 0.2);
+  box-shadow:
+    0 28px 70px -18px rgba(4, 1, 3, 0.85),
+    0 0 48px -12px rgba(255, 77, 121, 0.28),
+    inset 0 1px 0 rgba(255, 240, 244, 0.24),
+    inset 0 0 36px rgba(255, 115, 150, 0.08);
+}
+
+/* Word-by-word silky dissolve Fade-In animation */
+@keyframes wordCinematicReveal {
+  0% {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translate3d(0, 4px, 0) scale(0.985);
+    color: #ffe4e6;
+  }
+  55% {
+    opacity: 0.78;
+    filter: blur(1px);
+    color: #fff1f2;
+  }
+  100% {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+    color: #fff7f2;
+  }
+}
+
+.word-token-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.word-token-revealed {
+  animation: wordCinematicReveal 720ms cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+
+.word-token-settled {
+  opacity: 1;
+  color: #fff7f2;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* Subtle light pulse behind currently active paragraph on dark glass */
+@keyframes activeParagraphPulse {
+  0%,
+  100% {
+    opacity: 0.42;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.active-paragraph-aura {
+  background: radial-gradient(
+    ellipse 90% 80% at 50% 50%,
+    rgba(255, 92, 138, 0.14) 0%,
+    rgba(225, 29, 72, 0.05) 58%,
+    transparent 82%
+  );
+  animation: activeParagraphPulse 3.2s ease-in-out infinite;
+}
+
+/* Music player abstract CSS disc rotation */
+@keyframes vinylSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.artwork-spin {
+  animation: vinylSpin 14s linear infinite;
+}
+
+.artwork-paused {
+  animation-play-state: paused;
+}
+
+/* Final scene breathing heartbeat */
+@keyframes finalWordBreath {
+  0%,
+  100% {
+    transform: scale(1);
+    text-shadow:
+      0 0 28px rgba(255, 77, 121, 0.55),
+      0 0 64px rgba(190, 18, 60, 0.4);
+  }
+  50% {
+    transform: scale(1.045);
+    text-shadow:
+      0 0 38px rgba(255, 110, 145, 0.8),
+      0 0 92px rgba(225, 29, 72, 0.58);
+  }
+}
+
+.final-love-breath {
+  animation: finalWordBreath 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Custom sleek volume slider */
+input[type="range"].romantic-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].romantic-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+input[type="range"].romantic-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 12px;
+  width: 12px;
+  border-radius: 9999px;
+  background: #fda4af;
+  margin-top: -4px;
+  box-shadow: 0 0 10px rgba(255, 77, 121, 0.75);
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .ambient-breathe,
+  .ambient-particle,
+  .floating-heart-item,
+  .envelope-3d-idle,
+  .heart-seal-glow,
+  .active-paragraph-aura,
+  .artwork-spin,
+  .final-love-breath {
+    animation: none !important;
+  }
+
+  .word-token-revealed {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .burst-heart-item {
+    animation-duration: 300ms !important;
+  }
+}

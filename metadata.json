@@ -1,0 +1,6 @@
+{
+  "name": "رسالة من القلب — A Letter From The Heart",
+  "description": "تجربة رومانسية تفاعلية سينمائية باللغة العربية — رسالة من القلب.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
